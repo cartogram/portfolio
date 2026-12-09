@@ -8,9 +8,11 @@ interface Props {
   external?: boolean
   isCurrent?: boolean
   wrap?: boolean
+  /** Skip the ClientRouter and let the browser load the link, e.g. for files rather than pages. */
+  reload?: boolean
 }
 
-const {href, primary, secondary, external, isCurrent, wrap} = Astro.props
+const {href, primary, secondary, external, isCurrent, wrap, reload} = Astro.props
 ---
 
 <a
@@ -19,6 +21,7 @@ const {href, primary, secondary, external, isCurrent, wrap} = Astro.props
   target={external ? '_blank' : undefined}
   rel={external ? 'noopener noreferrer' : undefined}
   aria-current={isCurrent ? 'page' : undefined}
+  data-astro-reload={reload ? '' : undefined}
 >
   <span class="Anchor__Primary">{primary}</span>
   {Array.isArray(secondary) ? (

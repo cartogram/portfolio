@@ -93,7 +93,13 @@ const {title, description, layout = 'home', color} = Astro.props
       document.addEventListener('astro:before-preparation', (event) => {
         document.documentElement.classList.add('is-navigating')
         const loader = event.loader
-        event.loader = () => Promise.all([loader(), wait(minLoad())]).then(() => {})
+        event.loader = async () => {
+          await Promise.all([loader(), wait(minLoad())])
+          // The router hands anything it can't swap in (a non-HTML response, say) back
+          // to the browser. If that ends in a download rather than leaving the page,
+          // no page-load follows, so lift the bar here or it stays down for good.
+          if (event.defaultPrevented) document.documentElement.classList.remove('is-navigating')
+        }
       })
 
       // ClientRouter copies the incoming page's <html> classes over the live ones,

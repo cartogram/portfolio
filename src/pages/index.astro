@@ -12,6 +12,7 @@ import Speaking from '../components/Speaking.astro'
 const professionalLinks: {
   label: string
   href: string
+  reload?: boolean
 }[] = [
   {
     label: 'Say hello',
@@ -24,6 +25,8 @@ const professionalLinks: {
   {
     label: 'View résumé',
     href: '/assets/Matthew Seccafien-CV-2025.pdf',
+    // A PDF, not a page: the ClientRouter would fetch the whole file before handing it to the browser.
+    reload: true,
   },
   {
     label: 'LinkedIn',
@@ -55,9 +58,9 @@ const previewLayers = {min: 2, max: 4}
     </h2>
 
     <ul class="List">
-      {professionalLinks.map(({label, href}) => (
+      {professionalLinks.map(({label, href, reload}) => (
         <li>
-          <Anchor href={href} primary={label} />
+          <Anchor href={href} primary={label} reload={reload} />
         </li>
       ))}
     </ul>
